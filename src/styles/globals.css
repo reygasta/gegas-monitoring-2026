@@ -1,0 +1,418 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,0,1;wght@100;300;400;500;700;900&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  --background: #DFFFF7;
+  --foreground: #1a1d21;
+  --card: #DFFFF7;
+  --card-foreground: #1a1d21;
+  --popover: #ffffff;
+  --popover-foreground: #1a1d21;
+  --primary: #8FFFE2;
+  --primary-foreground: #1a1d21;
+  --secondary: #c9fdf2;
+  --secondary-foreground: #1a1d21;
+  --muted: #c9fdf2;
+  --muted-foreground: #6c757d;
+  --accent: #a7f3d0;
+  --accent-foreground: #1a1d21;
+  --destructive: #dc3545;
+  --destructive-foreground: #ffffff;
+  --border: #a7f3d0;
+  --input: transparent;
+  --input-background: #f0fdf4;
+  --switch-background: #a7f3d0;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #6c757d;
+  --chart-1: #ff6384;
+  --chart-2: #36a2eb;
+  --chart-3: #ffce56;
+  --chart-4: #4bc0c0;
+  --chart-5: #9966ff;
+  --radius: 0.625rem;
+  --sidebar: #DFFFF7;
+  --sidebar-foreground: #1a1d21;
+  --sidebar-primary: #8FFFE2;
+  --sidebar-primary-foreground: #1a1d21;
+  --sidebar-accent: #f0fdf4;
+  --sidebar-accent-foreground: #1a1d21;
+  --sidebar-border: #a7f3d0;
+  --sidebar-ring: #6c757d;
+}
+
+.dark {
+  --background: #0C161B;
+  --foreground: #8FFFE2;
+  --card: #1a2830;
+  --card-foreground: #8FFFE2;
+  --popover: #1a2830;
+  --popover-foreground: #8FFFE2;
+  --primary: #8FFFE2;
+  --primary-foreground: #0C161B;
+  --secondary: #273742;
+  --secondary-foreground: #8FFFE2;
+  --muted: #273742;
+  --muted-foreground: #7dd3bf;
+  --accent: #34495e;
+  --accent-foreground: #8FFFE2;
+  --destructive: #ff4757;
+  --destructive-foreground: #ffffff;
+  --border: #273742;
+  --input: #273742;
+  --ring: #7dd3bf;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --chart-1: #ff6b6b;
+  --chart-2: #4ecdc4;
+  --chart-3: #ffe66d;
+  --chart-4: #a8e6cf;
+  --chart-5: #c7ceea;
+  --sidebar: #0C161B;
+  --sidebar-foreground: #8FFFE2;
+  --sidebar-primary: #8FFFE2;
+  --sidebar-primary-foreground: #0C161B;
+  --sidebar-accent: #1a2830;
+  --sidebar-accent-foreground: #8FFFE2;
+  --sidebar-border: #273742;
+  --sidebar-ring: #7dd3bf;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Roboto', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Improve performance for animations */
+  .card,
+  .button,
+  .motion-div {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+
+  /* Reduce motion for accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/**
+ * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h4 {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    p {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+
+    label {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+/* Enhanced tabs styling for both light and dark modes */
+[data-slot="tabs-list"] {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+  max-width: fit-content;
+  min-width: 280px;
+}
+
+/* Light mode tabs */
+[data-slot="tabs-list"] {
+  background: var(--muted);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+[data-slot="tabs-trigger"] {
+  color: var(--muted-foreground);
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  text-align: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 120px;
+  padding: 0.5rem 1rem;
+}
+
+[data-slot="tabs-trigger"]:hover {
+  background: var(--accent);
+  border-color: var(--border);
+}
+
+[data-slot="tabs-trigger"][data-state="active"] {
+  background: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  border-color: var(--primary) !important;
+  box-shadow: 0 1px 3px rgba(var(--primary), 0.3);
+}
+
+/* Dark mode tabs override */
+.dark [data-slot="tabs-list"] {
+  background: #1a2830;
+  border: 1px solid #273742;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.dark [data-slot="tabs-trigger"] {
+  color: #7dd3bf;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.dark [data-slot="tabs-trigger"]:hover {
+  background: #273742;
+  border-color: #34495e;
+}
+
+.dark [data-slot="tabs-trigger"][data-state="active"] {
+  background: #8FFFE2 !important;
+  color: #0C161B !important;
+  border-color: #8FFFE2 !important;
+  box-shadow: 0 1px 3px rgba(143, 255, 226, 0.3);
+}
+
+/* Mobile responsive improvements */
+@media (max-width: 768px) {
+  /* Better mobile layout for main content */
+  .space-y-6 > * + * {
+    margin-top: 1rem;
+  }
+  
+  /* Mobile tabs */
+  [data-slot="tabs-list"] {
+    min-width: calc(100vw - 2rem);
+    max-width: calc(100vw - 2rem);
+    margin: 0;
+  }
+  
+  [data-slot="tabs-trigger"] {
+    min-width: auto;
+    padding: 0.75rem 0.5rem;
+    font-size: 0.875rem;
+    flex: 1;
+  }
+  
+  /* Mobile parameter cards spacing */
+  .grid-cols-1 {
+    gap: 0.75rem;
+  }
+  
+  /* Mobile chart responsive */
+  .lg\:col-span-2,
+  .lg\:col-span-1 {
+    grid-column: span 1;
+  }
+  
+  /* Dashboard mobile optimizations */
+  .summary-card {
+    padding: 1rem;
+  }
+  
+  .parameter-chart {
+    height: 250px;
+  }
+  
+  /* Data table mobile */
+  .data-table {
+    font-size: 0.875rem;
+  }
+  
+  /* Export buttons mobile */
+  .export-buttons {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+/* Ensure proper spacing and layout */
+@media (max-width: 640px) {
+  /* Extra small mobile adjustments */
+  [data-slot="tabs-trigger"] {
+    padding: 0.5rem 0.25rem;
+    font-size: 0.8rem;
+  }
+  
+  /* Parameter cards on mobile */
+  .sm\:grid-cols-2 {
+    grid-template-columns: 1fr;
+  }
+  
+  /* Header mobile adjustments */
+  .h-16 {
+    height: 3.5rem;
+  }
+  
+  /* Mobile sidebar improvements */
+  .mobile-sidebar-open {
+    overflow: hidden;
+  }
+}
+
+/* Mobile specific improvements */
+@media (max-width: 1024px) {
+  /* Prevent body scroll when mobile sidebar is open */
+  body.mobile-sidebar-open {
+    overflow: hidden;
+  }
+  
+  /* Mobile header spacing */
+  header {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+  
+  /* Mobile main content spacing */
+  main {
+    padding: 0.75rem;
+  }
+  
+  /* Control page mobile optimizations */
+  .control-card {
+    padding: 1rem;
+  }
+  
+  .control-button {
+    min-height: 3.5rem;
+    font-size: 0.875rem;
+  }
+  
+  /* Generator status mobile layout */
+  .generator-status-grid {
+    gap: 0.75rem;
+  }
+}
+
+/* Extra mobile responsiveness for Control page */
+@media (max-width: 640px) {
+  /* Control cards full width on small mobile */
+  .lg\\:grid-cols-2 {
+    grid-template-columns: 1fr;
+  }
+  
+  /* Generator control button mobile */
+  .control-button {
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+  }
+  
+  /* Status cards mobile spacing */
+  .generator-status-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+  
+  /* Mobile alert dialog */
+  .alert-dialog-content {
+    margin: 1rem;
+    max-width: calc(100vw - 2rem);
+  }
+}
